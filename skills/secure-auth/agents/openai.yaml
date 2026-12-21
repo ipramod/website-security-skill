@@ -1,0 +1,4 @@
+interface:
+  display_name: "Secure Authentication"
+  short_description: "Implement account recovery, sessions and sign-in safely"
+  default_prompt: "Use $secure-auth. Build password reset with one-time links and test expiry."

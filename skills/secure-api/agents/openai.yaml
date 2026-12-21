@@ -1,0 +1,4 @@
+interface:
+  display_name: "Secure APIs"
+  short_description: "Scope API reads and writes to the correct user and account"
+  default_prompt: "Use $secure-api. Add an invoice endpoint with account-level access tests."

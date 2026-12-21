@@ -1,0 +1,13 @@
+{
+  "name": "ipramod-skills",
+  "owner": {
+    "name": "Pramod Kumar"
+  },
+  "plugins": [
+    {
+      "name": "website-security",
+      "source": "./",
+      "description": "Build and review website features with security checks that fit the project."
+    }
+  ]
+}

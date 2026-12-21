@@ -1,0 +1,4 @@
+interface:
+  display_name: "Secure Checkout"
+  short_description: "Handle checkout, webhook retries and order fulfillment"
+  default_prompt: "Use $secure-checkout. Make each paid order issue one receipt even when the webhook is retried."

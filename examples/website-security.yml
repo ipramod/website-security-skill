@@ -1,0 +1,33 @@
+# Copy into the website's .github/workflows after the skill is on its base branch.
+name: Website security
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  configuration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read the trusted checker from the base branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+          sparse-checkout: .agents/skills/website-security/scripts
+          persist-credentials: false
+
+      - name: Read the proposed website
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: site
+          persist-credentials: false
+
+      - name: Check configuration and publish the job summary
+        shell: bash
+        run: |
+          python3 -I -S trusted/.agents/skills/website-security/scripts/review.py site \
+            --tracked-tree --fail-on high >> "$GITHUB_STEP_SUMMARY"

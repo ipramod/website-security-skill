@@ -1,0 +1,11 @@
+{
+  "name": "website-security",
+  "version": "0.1.0",
+  "description": "Build and review website features with security checks that fit the project.",
+  "author": {
+    "name": "Pramod Kumar",
+    "url": "https://ipramod.com"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/ipramod/website-security-skill"
+}

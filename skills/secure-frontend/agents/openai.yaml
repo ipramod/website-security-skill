@@ -1,0 +1,4 @@
+interface:
+  display_name: "Secure Frontend"
+  short_description: "Render content safely and keep private data out of caches"
+  default_prompt: "Use $secure-frontend. Review how our site renders comments and caches private pages."

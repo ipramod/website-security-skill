@@ -1,0 +1,4 @@
+interface:
+  display_name: "Secure Uploads"
+  short_description: "Handle file validation, private storage and downloads"
+  default_prompt: "Use $secure-uploads. Add private PDF uploads and test who can download the result."

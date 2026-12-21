@@ -1,0 +1,4 @@
+interface:
+  display_name: "Secure Deployment"
+  short_description: "Prepare HTTPS, headers and production settings for launch"
+  default_prompt: "Use $secure-deployment. Plan the production settings and tests for this website."

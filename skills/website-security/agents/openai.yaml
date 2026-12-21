@@ -1,0 +1,4 @@
+interface:
+  display_name: "Website Security"
+  short_description: "Build secure features or review a website before launch"
+  default_prompt: "Use $website-security. Plan security for this website and show the first test to add."

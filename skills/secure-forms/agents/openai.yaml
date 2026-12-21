@@ -1,0 +1,4 @@
+interface:
+  display_name: "Secure Forms"
+  short_description: "Build contact forms with validation and delivery checks"
+  default_prompt: "Use $secure-forms. Add a contact form with server validation and test delivery using a fake mailbox."
