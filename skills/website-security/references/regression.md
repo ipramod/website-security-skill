@@ -8,7 +8,7 @@ After the change, rerun that same test and the surrounding suite. Record the com
 
 ## Two tests you can reuse
 
-The general skill includes [regression.js](../scripts/regression.js). Copy it into the project's test helpers as `regression.cjs` for Node, including projects that use ES modules. It uses no packages. The browser demo calls the same functions.
+The general skill includes [regression.js](../scripts/regression.js). Copy it into the project's test helpers as `regression.cjs` for Node, including projects that use ES modules. It has no package dependencies.
 
 ### Private order history
 

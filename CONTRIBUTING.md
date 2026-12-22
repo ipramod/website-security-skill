@@ -16,13 +16,13 @@ Add a small fixture that should raise a flag and another that should pass. Use a
 
 ## Before opening a pull request
 
-From the repository root, run the Python tests with Python 3.10 or later. The demo tests use Node.js 20 or later. Neither command installs packages.
+From the repository root, run the checker and installer tests with Python 3.10 or later and the regression tests with Node.js 20 or later. Neither command installs packages.
 
 ```sh
 python -I -S -B -m unittest discover -s tests -v
 node tests/regression.cjs
 ```
 
-For a change to the preview, open [the local demo](examples/demo/index.html), apply the sample fixes and reset it. The same failures should return. For a report change, run `python -I -S examples/demo.py` with a new `--output` path and check the result in a browser.
+For a report change, [generate an HTML report](docs/checker.md#open-a-report-in-your-browser) from a local test project. Check the output for missing findings, private values and unescaped filenames.
 
 Tell us which case you added, how you tested it and what you couldn't run. Leave private reports, tokens and real customer records out of the pull request.

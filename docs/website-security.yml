@@ -1,4 +1,4 @@
-# Copy into the website's .github/workflows after the skill is on its base branch.
+# Install the checker on the base branch before copying this workflow into .github/workflows/.
 name: Website security
 
 on:

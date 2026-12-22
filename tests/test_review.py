@@ -72,12 +72,12 @@ class Project(unittest.TestCase):
     def test_html_comparison_escapes_paths(self):
         self.write("settings.py", "DEBUG = True")
         data = self.data()
-        data["findings"][0]["path"] = "old/<script>demo</script>&\u202e.py"
+        data["findings"][0]["path"] = "old/<script>marker</script>&\u202e.py"
         old = self.audit("old.json", data)
         page = self.run_cli("--format", "html", "--baseline", old).stdout
         self.assertIn("New / High / DEBUG", page)
         self.assertIn("Verify these changes", page)
-        self.assertIn("old/&lt;script&gt;demo&lt;/script&gt;&amp;", page)
+        self.assertIn("old/&lt;script&gt;marker&lt;/script&gt;&amp;", page)
         self.assertNotIn("<script>", page)
         self.assertNotIn("\u202e", page)
         self.assertIn("No longer flagged", page)

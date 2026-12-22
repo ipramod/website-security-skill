@@ -65,16 +65,16 @@ Look for the endpoint in the answer. If the agent can't see the receiving servic
 
 ## GitHub Actions
 
-The [example website workflow](../examples/website-security.yml) checks local settings on pull requests. It needs a committed, ordinary copy of `website-security/scripts`. A user-level install or an untracked symlink is insufficient.
+The [website workflow](website-security.yml) checks configuration changes on pull requests. Commit the `website-security/scripts` directory to the website repository so the runner can load the checker from the base branch.
 
 1. Put a reviewed copy of the general skill under `.agents/skills/website-security/` in the website repository and merge it into the base branch first. If you use another location, adjust the `checker` path in the workflow.
-2. Copy [website-security.yml](../examples/website-security.yml) into the website's `.github/workflows/` directory.
+2. Copy [website-security.yml](website-security.yml) into the website's `.github/workflows/` directory.
 3. Open a test pull request. Check the summary and the job result. Set a required branch check if the team wants to block merging on failure.
 
 The workflow runs the base commit's checker twice. It saves a JSON baseline from the base website in the runner's temporary directory, then checks the proposed merge against it. The job summary shows new flags, current flags and those that disappeared. A file rename can affect these counts. Inspect the diff before deciding what changed.
 
 Any current high or critical flag fails the job, including one that was already present. An incomplete review of either checkout also fails the job. If the base project has no supported files yet, run the checker on the proposed site alone until a baseline is available.
 
-The example uses a read-only repository token. It makes no model calls and does not run website scripts. Protect changes to workflow and checker files. Anyone who can read the job summary can see relative file paths.
+The workflow uses a read-only repository token. It makes no model calls and does not run website scripts. Protect changes to workflow and checker files. Anyone who can read the job summary can see relative file paths.
 
-This repository's [own workflow](../.github/workflows/tests.yml) tests the installer, checker and local demo.
+This repository's [own workflow](../.github/workflows/tests.yml) tests the installer, checker and JavaScript regression helpers.

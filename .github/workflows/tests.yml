@@ -25,5 +25,5 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Run offline tests
         run: python -I -S -m unittest discover -s tests -v
-      - name: Check the browser demo fixtures
+      - name: Test order access and form retries
         run: node tests/regression.cjs

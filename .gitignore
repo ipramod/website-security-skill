@@ -5,4 +5,3 @@ __pycache__/
 .env.*
 !.env.example
 .website-security/
-/security-demo.html
