@@ -1,0 +1,4 @@
+interface:
+  display_name: "Secure Docker Deployments"
+  short_description: "Review image contents, container access and runtime settings"
+  default_prompt: "Use $secure-docker. Check what goes into our web image and whether it can start as a non-root user."

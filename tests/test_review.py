@@ -51,6 +51,55 @@ class Project(unittest.TestCase):
     def data(self, *args, code=0):
         return json.loads(self.run_cli("--format", "json", *args, code=code).stdout)
 
+    def test_offline_html_report(self):
+        self.write("settings.py", "DEBUG = True\n# private marker\n")
+        page = self.run_cli("--format", "html", "--fail-on", "high", code=1).stdout
+        self.assertTrue(page.startswith("<!doctype html>"))
+        self.assertIn("Content-Security-Policy", page)
+        self.assertIn("default-src 'none'", page)
+        self.assertIn("High / DEBUG", page)
+        self.assertIn("settings.py:1", page)
+        self.assertIn("No audit supplied", page)
+        self.assertNotIn("private marker", page)
+        self.assertNotIn("DEBUG = True", page)
+        self.assertNotIn("Verify these changes", page)
+        self.assertNotRegex(page.lower(), r"<(?:script|link|iframe|img)\b")
+        target = self.work / "review.html"
+        self.run_cli("--format", "html", "--output", target)
+        self.assertEqual(target.read_text(encoding="utf-8"), page)
+        self.run_cli("--format", "html", "--output", target, code=2)
+
+    def test_html_comparison_escapes_paths(self):
+        self.write("settings.py", "DEBUG = True")
+        data = self.data()
+        data["findings"][0]["path"] = "old/<script>demo</script>&\u202e.py"
+        old = self.audit("old.json", data)
+        page = self.run_cli("--format", "html", "--baseline", old).stdout
+        self.assertIn("New / High / DEBUG", page)
+        self.assertIn("Verify these changes", page)
+        self.assertIn("old/&lt;script&gt;demo&lt;/script&gt;&amp;", page)
+        self.assertNotIn("<script>", page)
+        self.assertNotIn("\u202e", page)
+        self.assertIn("No longer flagged", page)
+
+    def test_html_incomplete_and_empty(self):
+        self.write("a&b/package.json", "{")
+        page = self.run_cli("--format", "html", code=2).stdout
+        self.assertIn("Incomplete review", page)
+        self.assertIn("Coverage gaps", page)
+        self.assertIn("a&amp;b/package.json", page)
+        self.write("a&b/package.json", "{}")
+        page = self.run_cli("--format", "html").stdout
+        self.assertIn("No matching policy flags", page)
+        self.assertNotIn("Coverage gaps", page)
+
+    def test_stack_hints_for_specialists(self):
+        self.write("supabase/config.toml", "")
+        self.write("storage.rules", "")
+        self.write("compose.yaml", "services: {}")
+        self.write("package.json", '{"dependencies":{"openai":"*"}}')
+        self.assertTrue({"Supabase", "Firebase", "Docker", "OpenAI SDK"}.issubset(self.data()["stacks"]))
+
     def test_monorepo(self):
         self.write("store/package.json", '{"dependencies":{"next":"*","react":"*"}}')
         self.write("panel/composer.json", '{"require":{"laravel/framework":"*"}}')
@@ -250,7 +299,7 @@ class Project(unittest.TestCase):
                 self.assertEqual([p.name for p in parent.iterdir()], [name])
                 source = ROOT / "skills" / name
                 for path in source.rglob("*"):
-                    if path.suffix in {".md", ".yaml", ".py"}:
+                    if path.suffix in {".md", ".yaml", ".py", ".js"}:
                         self.assertEqual((parent / name / path.relative_to(source)).read_bytes(), path.read_bytes())
 
     def test_existing_skill_prevents_partial_install(self):

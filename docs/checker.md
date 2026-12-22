@@ -6,7 +6,7 @@ Run a trusted copy with `python -I -S path/to/scripts/review.py PROJECT`. The fl
 
 | Option | Behavior |
 |---|---|
-| `--format markdown` or `--format json` | Markdown is the default. Use JSON for a baseline. |
+| `--format markdown`, `--format json` or `--format html` | Markdown is the default. Save JSON for a baseline or HTML for a printable report. |
 | `--output PATH` | Create a new file. The parent directory must exist. No overwrite. Otherwise write to standard output. |
 | `--baseline PATH` | Compare to a complete JSON run on the same project. Use the same checker revision, project root, checkout mode and audit order. |
 | `--fail-on critical`, `high`, `medium` or `low` | Return 1 at that priority or higher. An unclassified dependency finding also triggers every enabled threshold. The default `none` only reports. |
@@ -20,6 +20,8 @@ Run a trusted copy with `python -I -S path/to/scripts/review.py PROJECT`. The fl
 | 2 | Invalid input, an output error or incomplete coverage. Inspect the diagnostic or coverage gaps. This takes precedence over 1. |
 
 ## Rule coverage
+
+The stack list includes hints from SDK dependencies, Compose files, Firebase rules filenames and Supabase configuration. A label helps you choose the right skill. The checker cannot evaluate a database policy, run an emulator or test what an AI tool can do. Use the relevant skill and a local fixture for those checks.
 
 Each configuration rule reports the first matching line per file. A filename-only check has no line number. Verify every occurrence, including settings inherited across files. A match is a reason to check the deployment. Sample settings, intentional public identifiers, conditional branches and production overrides can change the conclusion.
 
@@ -56,6 +58,19 @@ Supply reports from the same dependency snapshot as the application. Record how 
 | [pip-audit](https://github.com/pypa/pip-audit) | Nonempty list of package objects or a `dependencies` list with names, versions and `vulns` | Affected packages require review. Skipped packages make the import incomplete. |
 
 Unknown formats and incomplete inputs can produce exit 2. The import does not establish report authenticity, scan date, lockfile identity, exploitability or coverage of every package. Compare affected versions and advisory IDs in the original evidence.
+
+## Open a report in your browser
+
+Run these commands from this repository, with your website in `../my-website`. Choose new output filenames in a private folder outside the website. The first command saves the starting point. Run the second after you change the settings.
+
+```sh
+python -I -S skills/website-security/scripts/review.py ../my-website --format json --output ../before.json
+python -I -S skills/website-security/scripts/review.py ../my-website --baseline ../before.json --format html --output ../after.html
+```
+
+Open `../after.html` directly. The page needs no server, scripts or internet connection. Omit `--baseline ../before.json` for a single review. Output permissions on Windows depend on the parent directory. Keep both files out of version control.
+
+If the checker could not read a file, resolve the coverage gap before comparing counts. An incomplete run exits with code 2 even when it wrote a report.
 
 ## Reading a comparison
 

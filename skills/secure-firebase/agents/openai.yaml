@@ -1,0 +1,4 @@
+interface:
+  display_name: "Secure Firebase"
+  short_description: "Test Firebase rules for reads, writes and file access"
+  default_prompt: "Use $secure-firebase. Test that customers can list their own orders and cannot change the payment status."

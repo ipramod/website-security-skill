@@ -12,12 +12,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Read the trusted checker from the base branch
+      - name: Read the base website and its trusted checker
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           path: trusted
-          sparse-checkout: .agents/skills/website-security/scripts
           persist-credentials: false
 
       - name: Read the proposed website
@@ -26,8 +25,11 @@ jobs:
           path: site
           persist-credentials: false
 
-      - name: Check configuration and publish the job summary
+      - name: Compare settings and publish the job summary
         shell: bash
         run: |
-          python3 -I -S trusted/.agents/skills/website-security/scripts/review.py site \
-            --tracked-tree --fail-on high >> "$GITHUB_STEP_SUMMARY"
+          checker=trusted/.agents/skills/website-security/scripts/review.py
+          baseline="$RUNNER_TEMP/website-before.json"
+          python3 -I -S "$checker" trusted --tracked-tree --format json --output "$baseline"
+          python3 -I -S "$checker" site --tracked-tree --baseline "$baseline" \
+            --fail-on high >> "$GITHUB_STEP_SUMMARY"

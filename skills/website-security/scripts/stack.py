@@ -10,6 +10,9 @@ JS_PACKAGES = {
     "next": "Next.js", "react": "React", "vue": "Vue", "nuxt": "Nuxt", "@angular/core": "Angular",
     "svelte": "Svelte", "@sveltejs/kit": "SvelteKit", "astro": "Astro", "gatsby": "Gatsby",
     "express": "Express", "fastify": "Fastify", "@nestjs/core": "NestJS", "hono": "Hono",
+    "@supabase/supabase-js": "Supabase", "@supabase/ssr": "Supabase",
+    "firebase": "Firebase", "firebase-admin": "Firebase", "firebase-functions": "Firebase",
+    "openai": "OpenAI SDK", "@anthropic-ai/sdk": "Anthropic SDK", "ai": "AI SDK",
 }
 PHP_PACKAGES = {
     "laravel/framework": "Laravel", "symfony/framework-bundle": "Symfony",
@@ -22,6 +25,7 @@ MANIFESTS = {
     "package.json", "composer.json", "pyproject.toml", "requirements.txt",
     "pipfile", "manage.py", "artisan", "cdk.json", "amplify.yml", "template.json",
     "serverless.yml", "serverless.yaml", "dockerfile", ".htaccess",
+    "firebase.json", "firestore.rules", "storage.rules", "database.rules.json",
 }
 
 
@@ -81,6 +85,12 @@ def detect(path, text):
         stacks.update(known[package] for package in packages.intersection(known))
     if name.startswith("next.config."):
         stacks.add("Next.js")
+    if name in {"firebase.json", "firestore.rules", "storage.rules", "database.rules.json"}:
+        stacks.add("Firebase")
+    if name == "config.toml" and path.parent.name.lower() == "supabase":
+        stacks.add("Supabase")
+    if name in {"dockerfile", "compose.yaml", "compose.yml", "docker-compose.yaml", "docker-compose.yml"}:
+        stacks.add("Docker")
     if path.suffix.lower() in TEMPLATES:
         stacks.add(TEMPLATES[path.suffix.lower()])
     if "wp-content" in path.parts or name == "wp-settings.php":

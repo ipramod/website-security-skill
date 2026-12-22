@@ -29,7 +29,7 @@ Copy the selected directory from [skills](../skills) into the relevant project f
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `.claude/skills/secure-api/SKILL.md` |
 | [Cursor](https://cursor.com/docs/context/skills) | `.cursor/skills/` | `.cursor/skills/secure-api/SKILL.md` |
 
-A compatible agent can use the Markdown directly. Each specialist includes its full instructions. The general skill has extra guides under `references/`. Its optional scripts are needed only for the offline checker.
+A compatible agent can use the Markdown directly. Each specialist includes its full instructions. The general skill includes extra guides under `references/`, the Python checker and two [JavaScript regression tests](../skills/website-security/references/regression.md). You can use the skills without running any scripts.
 
 ## Offline installer
 
@@ -42,11 +42,11 @@ python -I -S install.py ../my-website --agent claude --skill secure-auth --skill
 python -I -S install.py ../my-website --agent cursor --skill secure-forms
 ```
 
-With no `--skill` selection it copies all eight. It checks for existing folders before copying and refuses to overwrite them. Compare changes with local edits before updating an installation.
+Without `--skill` the installer copies every skill. It checks for existing folders before copying and refuses to overwrite them. Compare changes with local edits before updating an installation.
 
 ## Claude Code plugin
 
-To install all eight skills as [one plugin](../.claude-plugin/marketplace.json), run these commands in Claude Code.
+To install all the skills as [one plugin](../.claude-plugin/marketplace.json), run these commands in Claude Code.
 
 ```text
 /plugin marketplace add ipramod/website-security-skill
@@ -67,10 +67,14 @@ Look for the endpoint in the answer. If the agent can't see the receiving servic
 
 The [example website workflow](../examples/website-security.yml) checks local settings on pull requests. It needs a committed, ordinary copy of `website-security/scripts`. A user-level install or an untracked symlink is insufficient.
 
-1. Put a reviewed copy of the general skill under `.agents/skills/website-security/` in the website repository and merge it into the base branch first. If you use another location, adjust both the sparse checkout path and the Python command.
+1. Put a reviewed copy of the general skill under `.agents/skills/website-security/` in the website repository and merge it into the base branch first. If you use another location, adjust the `checker` path in the workflow.
 2. Copy [website-security.yml](../examples/website-security.yml) into the website's `.github/workflows/` directory.
 3. Open a test pull request. Check the summary and the job result. Set a required branch check if the team wants to block merging on failure.
 
-The workflow loads the trusted checker from the base commit and reads the proposed website separately. It uses a read-only repository token, makes no model calls and does not run website scripts. It checks the whole checkout, so prior issues can also fail the job. High or critical flags and incomplete inputs fail the example check. Protect changes to workflow and checker files. Relative paths in job summaries are visible to anyone with access to the run.
+The workflow runs the base commit's checker twice. It saves a JSON baseline from the base website in the runner's temporary directory, then checks the proposed merge against it. The job summary shows new flags, current flags and those that disappeared. A file rename can affect these counts. Inspect the diff before deciding what changed.
 
-This repository's [own workflow](../.github/workflows/tests.yml) runs the skill distribution and checker tests.
+Any current high or critical flag fails the job, including one that was already present. An incomplete review of either checkout also fails the job. If the base project has no supported files yet, run the checker on the proposed site alone until a baseline is available.
+
+The example uses a read-only repository token. It makes no model calls and does not run website scripts. Protect changes to workflow and checker files. Anyone who can read the job summary can see relative file paths.
+
+This repository's [own workflow](../.github/workflows/tests.yml) tests the installer, checker and local demo.

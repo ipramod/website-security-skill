@@ -1,0 +1,4 @@
+interface:
+  display_name: "Secure WordPress"
+  short_description: "Check plugin permissions, form handlers and REST routes"
+  default_prompt: "Use $secure-wordpress. Let authors edit their own event listings and test the same action through the REST API."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Secure Supabase"
+  short_description: "Test row policies and private files with two accounts"
+  default_prompt: "Use $secure-supabase. Check who can list invoices and download a PDF after leaving a team."

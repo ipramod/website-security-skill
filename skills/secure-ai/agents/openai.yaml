@@ -1,0 +1,4 @@
+interface:
+  display_name: "Secure AI Features"
+  short_description: "Limit what an AI feature can read, spend and change"
+  default_prompt: "Use $secure-ai. Add a support assistant that can draft a reply but needs my approval to send it."

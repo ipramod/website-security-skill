@@ -14,6 +14,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(SCRIPTS))
 
 import advisories
+import html_report
 import policy
 import report
 import stack
@@ -144,7 +145,7 @@ def main():
                         help="assume a fresh checkout and flag private filenames without reading them")
     parser.add_argument("--audit", type=Path, action="append", default=[], help="existing JSON audit, repeatable")
     parser.add_argument("--baseline", type=Path, help="previous JSON report from this project")
-    parser.add_argument("--format", choices=("markdown", "json"), default="markdown")
+    parser.add_argument("--format", choices=("markdown", "json", "html"), default="markdown")
     parser.add_argument("--output", type=Path, help="write a new private file instead of stdout")
     parser.add_argument("--fail-on", choices=(*policy.LEVELS[:4], "none"), default="none",
                         help="exit 1 at this severity or higher, including unclassified advisories")
@@ -159,7 +160,12 @@ def main():
                 data["comparison"] = report.compare(previous, data)
             except (OSError, ValueError, TypeError, KeyError, RecursionError, OverflowError) as error:
                 raise InputError("Use a complete JSON baseline with the same checkout mode and audit order.") from error
-        content = json.dumps(data, indent=2) + "\n" if args.format == "json" else report.markdown(data)
+        if args.format == "json":
+            content = json.dumps(data, indent=2) + "\n"
+        elif args.format == "html":
+            content = html_report.render(data)
+        else:
+            content = report.markdown(data)
         if args.output:
             with open(args.output, "x", encoding="utf-8", newline="\n",
                       opener=lambda p, flags: os.open(p, flags, 0o600)) as stream:

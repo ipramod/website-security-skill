@@ -34,6 +34,13 @@ Do not run a full audit for a small feature. A request to implement a feature au
 | Checkout, subscription or webhook | `secure-checkout` | Retrying the same successful event does not issue a second entitlement. |
 | HTML, CMS, JS, previews or third-party embeds | `secure-frontend` | Intended content renders correctly. Private data stays out of public output and shared caches. |
 | Production, hosting, CI or infrastructure | `secure-deployment` | The release still works while a controlled error reveals no private details. |
+| Supabase tables, Edge Functions or Storage | `secure-supabase` | A second user cannot change a private row or fetch its attachment. |
+| Firebase client or server access | `secure-firebase` | The owner's query succeeds. The emulator denies an unrestricted private list. |
+| Chat, document search or model tools | `secure-ai` | A draft stays unsent until the user approves that exact message and recipient. |
+| WordPress theme or plugin | `secure-wordpress` | The dashboard and REST handler agree on who can edit the post. |
+| Docker image or Compose service | `secure-docker` | The app starts with the intended permissions and can write only where needed. |
+
+For a pull request, follow the [change review](references/changes.md) to distinguish a new problem from one the project already had. If several skills apply, follow one feature through its layers and give the developer one set of results.
 
 For stack-specific examples, see [Next.js and React](references/next-react.md), [PHP, Laravel and Symfony](references/php.md), [Python and Django](references/django.md) or [Apache, Nginx and AWS](references/deployment.md). For other stacks, follow a comparable feature and its tests in the existing project.
 
@@ -41,7 +48,7 @@ For stack-specific examples, see [Next.js and React](references/next-react.md), 
 
 - Reuse the project's established authentication, permissions and storage. Keep credentials in server-only configuration. If there's no server, identify a supported provider feature or a small server endpoint. Don't put a private credential in a page.
 - For approved fixes, capture original behavior when safe. Exercise the success path, the refusal or limit, and side effects such as database changes, queued jobs or emails. Use the project's test runner when available. For a trusted local preview, an agent with browser tools can also verify what the user sees using fake data and stubbed integrations.
-- Run a focused test first, then the affected regression suite. Record the commands and results. If a test couldn't run, explain why and how to run it. List any provider settings you couldn't verify.
+- Keep a [regression test](references/regression.md) with each approved fix. Run it first, then run the affected suite. Record the commands and results. If a test couldn't run, explain why and how to run it. List any provider settings you couldn't verify.
 - For site-wide reviews, the [optional configuration checker](references/automation.md) can supplement evidence. No script or Python installation is needed to use this skill. Skip the checker for an unsupported stack or a single feature unless requested.
 
 ## Boundaries

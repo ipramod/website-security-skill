@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "skills"
 FOLDERS = {"codex": ".agents", "claude": ".claude", "cursor": ".cursor"}
+SUPPORT_FILES = {"agents": {".yaml"}, "references": {".md"}, "scripts": {".py", ".js"}}
 
 
 def ordinary_directory(path):
@@ -44,12 +45,12 @@ def install(project, agent, selected):
         source = SOURCE / name
         destination = parent / name
         destination.mkdir()
-        for folder, suffix in (("agents", ".yaml"), ("references", ".md"), ("scripts", ".py")):
+        for folder, suffixes in SUPPORT_FILES.items():
             if not (source / folder).is_dir():
                 continue
             (destination / folder).mkdir()
-            for file in (source / folder).glob("*" + suffix):
-                if not file.name.startswith("."):
+            for file in (source / folder).iterdir():
+                if file.suffix in suffixes and not file.name.startswith(".") and file.is_file():
                     shutil.copyfile(file, destination / folder / file.name)
         shutil.copyfile(ROOT / "LICENSE", destination / "LICENSE")
         # Publish the entry point only after copying its supporting files.
