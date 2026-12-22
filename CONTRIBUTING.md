@@ -1,6 +1,6 @@
 # Contributing
 
-A useful contribution can be as small as a case we missed. Suppose a customer can see only their own orders on page one, but page two uses a different query. A test with two customers and a second page is enough to explain the problem.
+A single missing test can make a useful contribution. If page two of an order history uses a different query from page one, test both pages with two customers. Each customer should see only their own orders.
 
 Use invented data and a local fixture. If the issue affects a real deployment or exposes private information, [report it privately](SECURITY.md).
 
@@ -25,4 +25,4 @@ node tests/regression.cjs
 
 For a report change, [generate an HTML report](docs/checker.md#open-a-report-in-your-browser) from a local test project. Check the output for missing findings, private values and unescaped filenames.
 
-Tell us which case you added, how you tested it and what you couldn't run. Leave private reports, tokens and real customer records out of the pull request.
+In the pull request, describe the case you added, how you tested it and what you couldn't run. Leave out private reports, tokens and real customer records.

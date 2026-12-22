@@ -4,19 +4,19 @@ Choose one installation method. Review the skills before using them with private
 
 ## Skills CLI
 
-To try a local copy, put `website-security-skill` alongside your website project. From the website directory, list the available skills, then install the ones you want. The [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) may need internet access on first use.
+To try a local copy, put `website-security-skills` alongside your website project. From the website directory, list the available skills, then install the ones you want. The [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) may need internet access on first use.
 
 ```sh
-npx skills add ../website-security-skill --list
-npx skills add ../website-security-skill
+npx skills add ../website-security-skills --list
+npx skills add ../website-security-skills
 ```
 
 To install from GitHub for all your projects, choose the command for your agent.
 
 ```sh
-npx skills add ipramod/website-security-skill --global --agent codex
-npx skills add ipramod/website-security-skill --global --agent claude-code
-npx skills add ipramod/website-security-skill --global --agent cursor
+npx skills add ipramod/website-security-skills --global --agent codex
+npx skills add ipramod/website-security-skills --global --agent claude-code
+npx skills add ipramod/website-security-skills --global --agent cursor
 ```
 
 ## Manual copy
@@ -49,11 +49,11 @@ Without `--skill` the installer copies every skill. It checks for existing folde
 To install all the skills as [one plugin](../.claude-plugin/marketplace.json), run these commands in Claude Code.
 
 ```text
-/plugin marketplace add ipramod/website-security-skill
+/plugin marketplace add ipramod/website-security-skills
 /plugin install website-security@ipramod-skills
 ```
 
-Use `/website-security:secure-forms` for the plugin's forms skill. A direct skill installation uses `/secure-forms` in Claude Code. For local testing, start Claude Code from a development project with `claude --plugin-dir ../website-security-skill`.
+Use `/website-security:secure-forms` for the plugin's forms skill. A direct skill installation uses `/secure-forms` in Claude Code. For local testing, start Claude Code from a development project with `claude --plugin-dir ../website-security-skills`.
 
 ## Check that your agent can use the skill
 

@@ -9,7 +9,7 @@ Security skills for Codex, Claude Code, Cursor and other coding agents. Use them
 Run this from your website project and choose the skills and agents you want.
 
 ```sh
-npx skills add ipramod/website-security-skill
+npx skills add ipramod/website-security-skills
 ```
 
 Add `--global` to use them across projects, or `--skill secure-forms` to install just the forms skill.
